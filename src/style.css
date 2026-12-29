@@ -1,0 +1,145 @@
+@import './app/changes.css';
+@import './domains/visualizer/tree.css';
+@import './domains/editor/editor.css';
+* { box-sizing: border-box }
+:root {
+  --page: #fffafd;
+  --surface: #fff;
+  --secondary: #404040;
+  --diagram: #fffcfd;
+  --dot: #e8dce2;
+  --edge: #bfb4ba;
+  --outline: #cfc6ca;
+  --literal: #faf9f9;
+  --line: #e9e4e7;
+  --foreground: #171717;
+  --color-accent-pink: hsl(333 100% 65%);
+  --pink-ink: #a30050;
+  --pink-soft: #fff1f7;
+  --pink-tint: #ffe2f0;
+  --muted: #666;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  font: 15px 'Segoe UI', system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--page);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151419;
+  --surface: #1e1c23;
+  --foreground: #f5f2f4;
+  --secondary: #cbc6cf;
+  --muted: #aaa4b0;
+  --color-accent-pink: #ff80b5;
+  --pink-ink: #ffa4ca;
+  --pink-soft: #332431;
+  --pink-tint: #50293e;
+  --line: #37333e;
+  --diagram: #19181e;
+  --dot: #383440;
+  --edge: #766f80;
+  --outline: #595260;
+  --literal: #292630;
+}
+#theme { width: 44px; height: 44px; padding: 0; border: 0; flex-shrink: 0 }
+#theme .icon { width: 18px; height: 18px; stroke-width: 1.6 }
+#theme:hover { color: var(--color-accent-pink) }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 380ms;
+    animation-timing-function: ease-in-out;
+  }
+  [data-theme] #theme .icon { animation: theme-in 420ms cubic-bezier(.2,.8,.3,1.3) }
+  @keyframes theme-in { from { transform: rotate(-55deg) scale(.55) } }
+}
+:focus-visible { outline: 2px solid var(--pink-ink); outline-offset: 2px }
+body, h1, h2 { margin: 0 }
+.wrap { width: min(1660px, 95%); margin: auto }
+header { background: var(--surface); border-bottom: 1px solid var(--line) }
+header .wrap, h1, h2, button:not(:where(#monaco *)) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header .wrap { height: 72px; gap: 16px }
+h1 { font-size: 22px; letter-spacing: -.8px }
+.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+small { color: var(--muted); font-size: 14px }
+header small { border-left: 1px solid var(--line); padding-left: 16px }
+button:not(:where(#monaco *)) {
+  background: var(--surface); color: inherit; cursor: pointer;
+  font: 600 14px 'Segoe UI', system-ui, sans-serif;
+  border: 1px solid var(--line); border-radius: 8px; height: 40px;
+  padding: 0 14px; justify-content: center;
+}
+button:hover { background: var(--pink-soft); color: var(--pink-ink) }
+button:disabled { opacity: .35; cursor: default }
+#help {
+  margin-left: auto;
+  height: 36px;
+  padding: 0 15px;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent-pink) 20%, transparent);
+  background: color-mix(in srgb, var(--color-accent-pink) 8%, transparent);
+  color: var(--pink-ink);
+  white-space: nowrap;
+}
+#help .icon { width: 17px; height: 17px }
+#help:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-accent-pink) 15%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent-pink) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #help { transition: background-color .2s, border-color .2s }
+  #help .icon { transition: transform .35s cubic-bezier(.2,.8,.3,1.3) }
+  #help:is(:hover, :focus-visible) .icon { transform: rotate(35deg) }
+}
+.card { background: var(--surface); border-radius: 15px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 3px 7px #54133009 }
+h2 { padding: 0 21px; height: 54px; font-size: 16px; font-weight: 600; letter-spacing: -.25px }
+[data-operation] { --op-color: var(--pink-ink); --op-bg: var(--pink-tint) }
+[data-operation="CREATE"] { --op-color: light-dark(#08704a, #78e4b3); --op-bg: light-dark(#daf9e9, #173b32) }
+[data-operation="REMOVE"] { --op-color: light-dark(#af2937, #ffa5aa); --op-bg: light-dark(#ffe6e8, #4a202b) }
+[data-operation="UPDATE"] { --op-color: light-dark(#8a5100, #ffd481); --op-bg: light-dark(#fff0c9, #453218) }
+[data-operation="MOVE"] { --op-color: light-dark(#6832ac, #d2aaff); --op-bg: light-dark(#f1e6ff, #38244f) }
+[data-operation="REPLACE"] { --op-color: light-dark(#225bb3, #99caff); --op-bg: light-dark(#e4efff, #1c3453) }
+.inspection {
+  height: 48px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  align-items: center;
+}
+.inspection small { padding: 0 16px; font-size: 12px }
+#inspector:not([hidden]) + small { display: none }
+#inspector:not([hidden]) {
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 16px;
+  background: var(--pink-soft);
+  color: var(--pink-ink);
+  font: 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+#inspector span { max-height: 40px; overflow: auto; white-space: pre-wrap }
+#inspector button {
+  flex: 0 0 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--foreground);
+}
+#inspector button:hover { color: var(--color-accent-pink) }
+#inspector .icon { width: 16px; height: 16px }
+#inspector button[hidden] { display: none }
+p { line-height: 1.55; color: var(--secondary); margin: 14px 0 0 }
+@media (max-width: 850px) {
+  header small { display: none }
+  header .wrap { gap: 0; height: 60px }
+  #help { padding: 0 10px; gap: 5px; font-size: 13px }
+  h1 { font-size: 18px }
+  .results > .card { overflow: clip }
+}
