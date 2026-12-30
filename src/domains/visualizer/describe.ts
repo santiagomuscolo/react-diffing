@@ -4,7 +4,7 @@ export function address(path: NodePath) {
   return path.length ? path.map(index => '[' + index + ']').join('') : 'raíz'
 }
 
-export function describe(event: Mutation) {
+export function describe(event: Pick<Mutation, 'type'>) {
   switch (event.type) {
     case 'CREATE': return 'Se insertó el nodo junto con sus descendientes.'
     case 'MOVE': return 'Cambió la posición del nodo y se conservó su identidad.'

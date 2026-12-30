@@ -1,0 +1,89 @@
+#commands {
+  margin-left: auto;
+  height: 36px;
+  padding: 0 10px;
+  color: var(--secondary);
+  gap: 8px;
+}
+#commands .icon { width: 16px }
+#commands kbd, #palette kbd {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--page);
+  color: var(--muted);
+  padding: 2px 5px;
+  border-radius: 5px;
+  font: 12px var(--mono);
+}
+body:has(#palette[open]) { overflow: hidden }
+#palette {
+  margin: min(15vh, 110px) auto auto;
+  width: min(510px, 94vw);
+  max-height: 80dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 18px 70px #0003;
+}
+#palette::backdrop { background: #100b1790; backdrop-filter: blur(3px) }
+.command-field, #command-options [role=option], #palette footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.command-field { border-bottom: 1px solid var(--line); padding: 12px 16px; color: var(--pink-ink) }
+#command-search {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--foreground);
+  border: none;
+  outline: none;
+  background: transparent;
+}
+.command-field button { height: 30px; padding: 5px; border: none; color: var(--muted) }
+#command-options:not(:empty) { padding: 8px; max-height: 50dvh; overflow: auto }
+#command-options [role=option] {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+#command-options [aria-selected=true], #command-options [role=option]:hover {
+  background: var(--pink-soft);
+  color: var(--pink-ink);
+}
+#command-options kbd { margin-left: auto; white-space: nowrap }
+#command-options [aria-selected=true] kbd { color: var(--pink-ink) }
+#shortcut-feedback:not(:empty) {
+  position: fixed;
+  z-index: 9999;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  color: var(--pink-ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px;
+  box-shadow: 0 5px 24px #0002;
+  pointer-events: none;
+}
+#command-status:not(:empty) { padding: 15px 20px; color: var(--pink-ink); font-size: 14px }
+#palette footer {
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 680px) {
+  #commands { padding: 0 9px; border: 0 }
+  #commands span, #commands kbd { display: none }
+}
+@media (max-width: 380px) {
+  header #help { font-size: 0; gap: 0; padding: 0 9px }
+}

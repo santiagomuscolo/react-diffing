@@ -1,4 +1,4 @@
-.card.changes-panel {
+﻿.card.changes-panel {
   margin-top: 16px;
   container-type: inline-size;
   overflow: visible;
@@ -43,7 +43,7 @@
 }
 #metrics > div:is(:hover, :focus) [role=tooltip] { display: block }
 #metrics > div:is(:hover, :focus) .icon { color: var(--color-accent-pink) }
-#changes {
+:is(#changes, #history) {
   padding: 16px 20px;
   max-height: 265px;
   overflow: auto;
@@ -52,26 +52,26 @@
   color: var(--secondary);
   scrollbar-width: thin;
 }
-#changes article + article { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line) }
-#changes article > div:first-child { display: flex; gap: 10px; align-items: baseline }
-#changes code { font: 13px var(--mono); color: var(--muted) }
-#changes b { font: bold 12px var(--mono); color: var(--op-color); background: var(--op-bg); border-radius: 5px; padding: 4px 8px }
-#changes p { margin: 7px 0 0; font-size: 14px }
+:is(#changes, #history) article + article { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line) }
+:is(#changes, #history) article > div:first-child { display: flex; gap: 10px; align-items: baseline }
+:is(#changes, #history) code { font: 13px var(--mono); color: var(--muted) }
+:is(#changes, #history) b { font: bold 12px var(--mono); color: var(--op-color); background: var(--op-bg); border-radius: 5px; padding: 4px 8px }
+:is(#changes, #history) p { margin: 7px 0 0; font-size: 14px }
 .snippet { margin-top: 10px; border-radius: 8px; overflow: hidden }
 .snippet :is(del, ins) {
   display: block;
   font: 14px/1.5 var(--mono);
-  padding: 6px 12px 6px 36px;
+  padding: 6px 12px 6px 99px;
   position: relative;
   text-decoration: none;
   white-space: pre-wrap;
 }
 .snippet del { color: light-dark(#9a2338, #ffadba); background: light-dark(#fff0f2, #41232e) }
 .snippet ins { color: light-dark(#09633f, #96ebc3); background: light-dark(#e7faf0, #17382e) }
-.snippet :is(del, ins)::before { position: absolute; left: 12px; font-weight: 700 }
-.snippet del::before { content: '−' }
-.snippet ins::before { content: '+' }
-@container (max-width: 810px) {
+.snippet :is(del, ins)::before { position: absolute; left: 12px; font-weight: 700; font-size: 13px }
+.snippet del::before { content: '− ' attr(data-label) }
+.snippet ins::before { content: '+ ' attr(data-label) }
+@container (max-width: 970px) {
   .change-heading { display: block }
   #metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; padding: 0 16px 10px }
   #metrics > div { justify-content: space-between }
@@ -82,3 +82,4 @@
   #metrics dt { font-size: 12px }
   #metrics { padding-inline: 12px; column-gap: 12px }
 }
+

@@ -99,6 +99,7 @@ export function bindCanvases(app: HTMLElement) {
         get(id).setAttribute('aria-pressed', String(linked))
         get(id).title = linked ? 'Desvincular zoom' : 'Vincular zoom'
         get(id).setAttribute('aria-label', get(id).title)
+        get(id).title += ' · ' + get(id).getAttribute('aria-keyshortcuts')
       }
       if (linked) {
         if (side === 'virtual') live.set(virtual.value())
@@ -108,10 +109,13 @@ export function bindCanvases(app: HTMLElement) {
     const expand = get(side + '-expand')
     const panel = expand.closest('section')!
     expand.onclick = () => {
+      const previous = app.querySelector<HTMLElement>('.expanded [id$="-expand"]')
+      if (previous && previous !== expand) previous.click()
       const full = panel.classList.toggle('expanded')
       expand.setAttribute('aria-pressed', String(full))
       expand.title = full ? 'Salir de pantalla completa' : 'Pantalla completa'
       expand.setAttribute('aria-label', expand.title)
+      expand.title += ' · ' + expand.getAttribute('aria-keyshortcuts')
       expand.focus()
     }
   }

@@ -71,7 +71,7 @@ export function mountEditor({ host, source, change, inspect }: EditorOptions): C
     model, theme: currentTheme(), automaticLayout: true, minimap: { enabled: false },
     fontSize: 14, lineHeight: 23, lineNumbersMinChars: 2, folding: false,
     scrollBeyondLastLine: false, padding: { top: 12 }, wordWrap: 'on',
-    ariaLabel: 'Código JSX', fixedOverflowWidgets: true,
+    ariaLabel: 'Código JSX', fixedOverflowWidgets: true, tabFocusMode: true,
   })
   const observer = new MutationObserver(() => monaco.editor.setTheme(currentTheme()))
   observer.observe(document.documentElement, { attributeFilter: ['data-theme'] })

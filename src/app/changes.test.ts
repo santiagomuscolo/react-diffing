@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { start } from './start'
 
-beforeEach(() => { vi.useFakeTimers() })
+beforeEach(() => { sessionStorage.clear(); vi.useFakeTimers() })
 afterEach(() => { vi.useRealTimers() })
 
 it('explains a root key change even when the resulting HTML is identical', () => {

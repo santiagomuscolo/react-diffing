@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { start } from './start'
 
-beforeEach(() => { vi.useFakeTimers() })
+beforeEach(() => { sessionStorage.clear(); vi.useFakeTimers() })
 afterEach(() => { vi.useRealTimers() })
 
 it('clears a pinned node with the icon-only close button', () => {
@@ -344,4 +344,53 @@ it('coalesces rapid edits against the mounted tree and cancels a reverted change
   edit(original.replace('Pera', 'Kiwi'))
   vi.advanceTimersByTime(500)
   expect(dom.querySelector('li')).toBe(first)
+})
+
+it('keeps the first hint until a mutation and announces sync and diff labels', () => {
+  const { app, source, edit } = setup()
+  const changes = app.querySelector('#changes')!
+  const status = app.querySelector('#status')!
+  const hint = 'Cambiá Pera por Manzana y fijate qué nodo se actualiza'
+  expect(changes.textContent).toContain(hint)
+  edit(source.value + '\n')
+  expect(changes.textContent).toContain(hint)
+  edit(source.value.replace('Pera', 'Manzana'))
+  expect(status.textContent).toBe('Actualizando…')
+  vi.advanceTimersByTime(350)
+  expect(status.textContent).toBe('En vivo')
+  expect(changes.textContent).not.toContain(hint)
+  expect(changes.querySelector('del')?.getAttribute('aria-label')).toContain('Antes')
+  expect(changes.querySelector('ins')?.getAttribute('aria-label')).toContain('Después')
+})
+
+it('keeps the invalid draft warning after a pending valid commit', () => {
+  const { app, edit } = setup()
+  edit('<p>Uno</p>')
+  edit('<p>')
+  vi.advanceTimersByTime(350)
+  expect(app.querySelector('#status')?.textContent).toContain('Los árboles conservan la última versión válida')
+  expect(app.querySelector('#live')?.textContent).toContain('Uno')
+})
+
+it('undoes restore for invalid drafts, expires and dismisses on the next edit', () => {
+  const { app, source, edit } = setup()
+  const restore = app.querySelector<HTMLButtonElement>('#restore')!
+  const undo = app.querySelector<HTMLButtonElement>('#undo-restore')!
+  const initial = source.value
+  edit('<p>Borrador')
+  restore.click()
+  expect(source.value).toBe(initial)
+  expect(undo.hidden).toBe(false)
+  undo.click()
+  expect(source.value).toBe('<p>Borrador')
+  expect(undo.hidden).toBe(true)
+  restore.click()
+  vi.advanceTimersByTime(10000)
+  expect(undo.hidden).toBe(true)
+  edit('<p>Otro</p>')
+  restore.click()
+  edit('<p>Nuevo</p>')
+  expect(undo.hidden).toBe(true)
+  undo.click()
+  expect(source.value).toBe('<p>Nuevo</p>')
 })

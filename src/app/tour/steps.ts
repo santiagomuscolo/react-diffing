@@ -13,12 +13,12 @@ export const steps = [
   },
   {
     id: 'live', target: '#live', title: 'Observá el DOM real',
-    text: `El simulador espera ${DOM_DELAY_MS} ms para que puedas distinguir la comparación de la actualización. Si cambiaste texto, se conserva el elemento que lo contiene.`,
+    text: `Los ${DOM_DELAY_MS} ms de espera son una pausa didáctica del simulador. Así podés ver cómo cambia primero el Virtual DOM y después se actualiza el DOM real. React no impone esa espera.`,
     hint: 'Usá la rueda para acercarte o hacé doble clic en un nodo para centrarlo.',
   },
   {
     id: 'changes', target: '.changes-panel', title: 'Leé el último cambio',
     text: 'El rojo muestra el valor anterior y el verde, el nuevo. Cambiar Pera por Kiwi produce una mutación TEXT y conserva todos los nodos.',
-    hint: 'Pasá el cursor por cada métrica para ver qué cuenta. Probá mover un elemento con key y mirá cuántos nodos se reutilizan.',
+    hint: 'Pasá el cursor por cada métrica para ver qué cuenta. Abrí Historial para revisar los últimos 20 cambios de esta pestaña.',
   },
 ] as const

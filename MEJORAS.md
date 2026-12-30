@@ -44,11 +44,11 @@ Abrir un buscador de acciones desde la cabecera o con `Ctrl/Cmd + K` fuera del e
 
 ## 5. Detalles de producto
 
-- [ ] **Primera edición.** En el panel vacío, sugerir “Cambiá Pera por Manzana y fijate qué nodo se actualiza”. Ocultar la pista al recibir el primer cambio.
-- [ ] **Estado de sincronización.** Mostrar “Actualizando…” durante la espera del DOM real. Si el JSX queda incompleto, indicar que los árboles conservan la última versión válida.
-- [ ] **Restauración reversible.** Al restaurar el ejemplo inicial, ofrecer “Deshacer” durante unos segundos para recuperar el código anterior.
-- [ ] **Accesibilidad.** Mantener el foco de teclado visible, acompañar los colores del diff con signos y etiquetas, y respetar la preferencia de movimiento reducido.
-- [ ] **Presentación.** Preparar título, descripción, favicon y tarjeta para enlaces compartidos con el ícono y la paleta del portfolio. Aclarar en el tour que los 350 ms son una pausa didáctica del simulador.
+- [x] **Primera edición.** En el panel vacío, sugerir “Cambiá Pera por Manzana y fijate qué nodo se actualiza”. Ocultar la pista al recibir el primer cambio.
+- [x] **Estado de sincronización.** Mostrar “Actualizando…” durante la espera del DOM real. Si el JSX queda incompleto, indicar que los árboles conservan la última versión válida.
+- [x] **Restauración reversible.** Al restaurar el ejemplo inicial, ofrecer “Deshacer” durante unos segundos para recuperar el código anterior.
+- [x] **Accesibilidad.** Mantener el foco de teclado visible, acompañar los colores del diff con signos y etiquetas, y respetar la preferencia de movimiento reducido.
+- [x] **Presentación.** Preparar título, descripción, favicon y tarjeta para enlaces compartidos con el ícono y la paleta del portfolio. Aclarar en el tour que los 350 ms son una pausa didáctica del simulador.
 
 **Prueba de aceptación** — Recorrer la primera edición, un error de JSX y una restauración usando solo el teclado. Verificar en ambos temas y en pantalla chica que los mensajes se lean sin tapar los árboles.
 

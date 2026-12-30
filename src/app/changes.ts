@@ -1,7 +1,7 @@
-import type { ChangeRecord } from '../domains/renderer'
+import type { Snapshot } from '../domains/history'
 import { address, describe } from '../domains/visualizer'
 
-function renderRecord({ change, before, after }: ChangeRecord) {
+function renderRecord({ change, before, after }: Snapshot) {
   const row = document.createElement('article')
   const heading = document.createElement('div')
   const tag = document.createElement('b')
@@ -15,6 +15,9 @@ function renderRecord({ change, before, after }: ChangeRecord) {
   for (const [element, value] of [['del', before], ['ins', after]] as const) {
     if (value === undefined) continue
     const line = document.createElement(element)
+    const label = element === 'del' ? 'Antes' : 'Después'
+    line.setAttribute('aria-label', label + ' · ' + value)
+    line.dataset.label = label
     line.textContent = value
     snippet.append(line)
   }
@@ -24,10 +27,10 @@ function renderRecord({ change, before, after }: ChangeRecord) {
   return row
 }
 
-export function showChanges(host: HTMLElement, records: readonly ChangeRecord[], initial: boolean) {
+export function showChanges(host: HTMLElement, records: readonly Snapshot[], initial: boolean) {
   if (!records.length) {
     host.textContent = initial
-      ? 'Editá el JSX para ver qué cambia en el DOM.'
+      ? 'Cambiá Pera por Manzana y fijate qué nodo se actualiza.'
       : 'El DOM no necesitó cambios.'
     return
   }

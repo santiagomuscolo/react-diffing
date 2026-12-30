@@ -16,6 +16,10 @@ import { bindInspector } from '../domains/visualizer/inspect'
 import { matches } from '../domains/visualizer/matches'
 import { capture } from '../domains/visualizer/animate'
 import { connect } from '../domains/visualizer/transfer'
+import { initialSource } from '../examples/initial'
+import { createHistory } from '../domains/history'
+import { bindHistory } from './history/history'
+import { bindPalette } from './palette/palette'
 
 export function start(app: HTMLElement, dom = document.createElement('div')) {
   app.innerHTML = template
@@ -23,6 +27,7 @@ export function start(app: HTMLElement, dom = document.createElement('div')) {
   bindTour(app)
   bindTheme(get('theme'))
   const canvases = bindCanvases(app)
+  bindPalette(app)
   const panels = app.querySelector<HTMLElement>('.trees')!
   const disconnect = () => panels.querySelector('.transfer')?.remove()
   panels.addEventListener('scroll', disconnect, true)
@@ -35,10 +40,13 @@ export function start(app: HTMLElement, dom = document.createElement('div')) {
   const inspector = bindInspector(app, path => highlight?.(path))
   const drawVirtual = bindBranches(get('virtual'), canvases.virtual.refresh, inspector.refresh)
   const drawLive = bindBranches(get('live'), canvases.live.refresh, inspector.refresh)
-  highlight = workspace(app, (tree, lines) => {
+  const history = createHistory(initialSource)
+  const refreshHistory = bindHistory(app, history)
+  let firstEdit = !history.entries.length && history.source === initialSource
+  highlight = workspace(app, (tree, lines, source, synced) => {
+    history.remember(source)
     clearTimeout(pending)
     disconnect()
-    const initial = mounted === undefined
     const events = mounted === undefined ? [] : diff(mounted, tree)
     const changes = events.filter(event => event.type !== EventType.Compare)
     const active = changedPaths(changes)
@@ -65,11 +73,17 @@ export function start(app: HTMLElement, dom = document.createElement('div')) {
       inspector.refresh()
       get('live').removeAttribute('aria-busy')
       showMetrics(get('metrics'), metrics)
-      showChanges(get('changes'), records, initial)
+      if (records.length) firstEdit = false
+      showChanges(get('changes'), records, firstEdit)
+      synced()
+      if (records.length) {
+        history.record(records, metrics)
+        refreshHistory()
+      }
     }
 
     if (!changes.length) return commit()
     get('live').setAttribute('aria-busy', 'true')
     pending = setTimeout(commit, DOM_DELAY_MS)
-  }, inspector.fromCode)
+  }, inspector.fromCode, history.source)
 }

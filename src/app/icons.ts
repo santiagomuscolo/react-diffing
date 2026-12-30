@@ -1,9 +1,14 @@
 import {
+  Search, Copy,
   createElement, Activity, GitCompare, RefreshCw, ArrowLeft, ArrowRight, Lightbulb, Expand, Compass, Link2, List, Maximize, Minus, Moon,
-  Network, PanelsTopLeft, Plus, RotateCcw, Sun, X,
+  Network, PanelsTopLeft, Plus, RotateCcw, Sun, X, History, Trash2,
 } from 'lucide'
 
 const icons = {
+  search: Search,
+  copy: Copy,
+  clock: History,
+  trash: Trash2,
   activity: Activity,
   compare: GitCompare,
   reuse: RefreshCw,

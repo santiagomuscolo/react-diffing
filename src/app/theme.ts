@@ -33,6 +33,8 @@ export function bindTheme(button: HTMLElement) {
     button.innerHTML = icon(dark ? 'moon' : 'sun')
     button.title = dark ? 'Activar modo claro' : 'Activar modo oscuro'
     button.setAttribute('aria-label', button.title)
+    const shortcut = button.getAttribute('aria-keyshortcuts')
+    if (shortcut) button.title += ' · ' + shortcut
   }
   render()
   button.onclick = () => {

@@ -6,6 +6,21 @@
 }
 .code-panel { display: flex; flex-direction: column; min-width: 0 }
 .code-panel h2 { border-bottom: 1px solid var(--line) }
+.restore-feedback:not(:has([hidden])) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  gap: 4px;
+  background: var(--pink-soft);
+  color: var(--pink-ink);
+  font-size: 13px;
+}
+#undo-restore[hidden] { display: none }
+#undo-restore { background: transparent; border: 0; height: 32px; padding: 0 6px; text-decoration: underline }
+.source:focus-within::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px var(--pink-ink) }
+#status::before { flex-shrink: 0 }
 #restore { margin-left: auto; border: none; color: var(--muted); height: 34px; font-size: 13px; padding: 0 6px }
 .source { position: relative; flex: 1; min-height: 250px }
 #monaco, #fallback { position: absolute; inset: 0; width: 100%; height: 100% }

@@ -1,12 +1,13 @@
 import { InputError, parse } from '../domains/parser'
 import type { VNode } from '../domains/vdom'
 import type { CodeEditor } from '../domains/editor/types'
-import { initialSource } from '../examples/initial'
+import { bindRestore } from './restore'
 
 export function workspace(
   app: HTMLElement,
-  update: (tree: VNode, lines: Map<string, number>) => void,
+  update: (tree: VNode, lines: Map<string, number>, source: string, synced: () => void) => void,
   select: (path: string | undefined, pin: boolean) => void,
+  source: string,
 ) {
   const fallback = app.querySelector<HTMLTextAreaElement>('#fallback')!
   const error = app.querySelector<HTMLElement>('#error')!
@@ -26,20 +27,23 @@ export function workspace(
   }
 
   function change(source: string) {
+    dismissUndo()
     if (fallback.value !== source) fallback.value = source
     try {
       const lines = new Map<string, number>()
       ranges = new Map()
       const tree = parse(source, lines, ranges)
       issue = undefined
-      update(tree, lines)
-      status.textContent = 'En vivo'
+      status.textContent = 'Actualizando…'
+      update(tree, lines, source, () => {
+        if (!issue) status.textContent = 'En vivo'
+      })
       error.textContent = ''
     } catch (e) {
       if (!(e instanceof InputError)) throw e
       editor?.highlight()
       issue = e
-      status.textContent = 'Última versión válida'
+      status.textContent = 'Los árboles conservan la última versión válida.'
       error.textContent = 'Línea ' + e.line + ' · ' + e.message
       editor?.mark(e.line, e.message)
     }
@@ -47,11 +51,11 @@ export function workspace(
 
   fallback.oninput = () => change(fallback.value)
   fallback.onclick = () => inspect(fallback.selectionStart, true)
-  app.querySelector<HTMLButtonElement>('#restore')!.onclick = () => {
-    if (editor) editor.replace(initialSource)
-    else change(initialSource)
-  }
-  change(initialSource)
+  const dismissUndo = bindRestore(app, () => fallback.value, code => {
+    if (editor) editor.replace(code)
+    else change(code)
+  })
+  change(source)
 
   const host = app.querySelector<HTMLElement>('#monaco')!
   if (app.isConnected) void import('../domains/editor/monaco').then(({ mountEditor }) => {
