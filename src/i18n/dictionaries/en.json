@@ -1,6 +1,7 @@
 {
   "nav": {
-    "title": "Diffing Lab · How React diffing works",
+    "github": "View repository on GitHub (opens in a new tab)",
+    "title": "How React diffing works",
     "language": "Language",
     "palette": "Command palette",
     "search": "Search commands",
@@ -133,7 +134,7 @@
     "invalid": "Invalid JSX. Check the tags and quotes.",
     "simplify": "Simplify the tree.",
     "tags": "Use supported HTML tags and plain text without expressions.",
-    "attribute": "Invalid attribute. Use strings or numbers.",
+    "attribute": "Check that the attribute is allowed on this element and has a valid value.",
     "children": "This tag cannot have children.",
     "duplicate": "Duplicate key: "
   }

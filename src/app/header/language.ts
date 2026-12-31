@@ -1,3 +1,4 @@
+import { templateKeyPattern } from '../../i18n/patterns'
 import { chooseLanguage, currentLanguage, t } from '../../i18n'
 import type { Key } from '../../i18n/types'
 
@@ -15,9 +16,9 @@ export function bindLanguage(app: HTMLElement) {
 
   function render() {
     document.documentElement.lang = currentLanguage()
-    document.title = t('nav.title')
+    document.title = 'Diffing Lab · Santiago Muscolo · ' + t('nav.title')
     for (const [node, text] of bindings) {
-      node.nodeValue = text.replace(/{{([\w.]+)}}/g, (_, key: Key) => t(key))
+      node.nodeValue = text.replace(templateKeyPattern, (_, key: Key) => t(key))
     }
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === currentLanguage()))
   }

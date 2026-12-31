@@ -1,12 +1,18 @@
 import * as monaco from 'monaco-editor/editor/editor.api.js'
-import { attributes, tags } from '../parser'
+import { completions } from './completions'
 import { language } from './constants'
+
+const tagStartPattern = /<\/?[\w-]+/
+const textOutsideTags = /[^<]+/
+const tagEndPattern = /\/?>/
+const quotedAttributeValue = /"[^"]*"|'[^']*'/
+const attributeTokenPattern = /\w+/
 
 monaco.languages.register({ id: language })
 monaco.languages.setMonarchTokensProvider(language, {
   tokenizer: {
-    root: [[/<\/?[\w-]+/, 'tag', '@tag'], [/[^<]+/, '']],
-    tag: [[/\/?>/, 'tag', '@pop'], [/"[^"]*"|'[^']*'/, 'string'], [/\w+/, 'attribute']],
+    root: [[tagStartPattern, 'tag', '@tag'], [textOutsideTags, '']],
+    tag: [[tagEndPattern, 'tag', '@pop'], [quotedAttributeValue, 'string'], [attributeTokenPattern, 'attribute']],
   },
 })
 monaco.languages.registerCompletionItemProvider(language, {
@@ -14,14 +20,12 @@ monaco.languages.registerCompletionItemProvider(language, {
   provideCompletionItems(model, position) {
     const word = model.getWordUntilPosition(position)
     const line = position.lineNumber
-    const prefix = model.getLineContent(line).slice(0, word.startColumn - 1)
-    const tag = prefix.endsWith('<')
-    const values = tag ? tags : /<[\w]+[^>]*\s$/.test(prefix) ? attributes : []
-    return { suggestions: values.map(label => ({
+    const prefix = model.getValueInRange(new monaco.Range(1, 1, line, word.startColumn))
+    return { suggestions: completions(prefix).map(({ label, insertText }) => ({
       label,
       kind: monaco.languages.CompletionItemKind.Snippet,
       range: new monaco.Range(line, word.startColumn, line, position.column),
-      insertText: tag ? (['br', 'hr'].includes(label) ? label + ' />' : label + '>$0</' + label + '>') : label + '="$0"',
+      insertText,
       insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
     })) }
   },

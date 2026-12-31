@@ -35,7 +35,7 @@ El punto de entrada es [main.ts](src/main.ts). [start.ts](src/app/start.ts) cone
 | Necesidad | Archivos o carpetas |
 | --- | --- |
 | Ajustar las reglas de comparación, claves o movimientos | [vdom](src/domains/vdom) y [reconciler](src/domains/reconciler), en particular [diff.ts](src/domains/reconciler/diff.ts) y [reconcileChildren.ts](src/domains/reconciler/reconcileChildren.ts) |
-| Cambiar el JSX admitido | [parser](src/domains/parser), incluidas las listas y límites de [constants.ts](src/domains/parser/constants.ts) |
+| Cambiar el JSX admitido | [html](src/domains/html) comparte el catálogo y las restricciones con el [parser](src/domains/parser) y Monaco. Los límites del árbol viven en [constants.ts](src/domains/parser/constants.ts) |
 | Modificar Monaco, autocompletado o temas | [domains/editor](src/domains/editor). La carga de Monaco es diferida y el área de texto funciona por sí sola |
 | Cambiar la interfaz del editor, los errores o Deshacer | [app/editor](src/app/editor) |
 | Ajustar nodos y ramas, zoom, selección o animaciones | [visualizer](src/domains/visualizer) agrupa esas funciones en `tree/`, `canvas/`, `inspection/` y `transitions/` |

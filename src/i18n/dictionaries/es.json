@@ -1,6 +1,7 @@
 {
   "nav": {
-    "title": "Diffing Lab · Cómo funciona el diffing de React",
+    "github": "Ver repositorio en GitHub (abre en una pestaña nueva)",
+    "title": "Cómo funciona el diffing de React",
     "language": "Idioma",
     "palette": "Paleta de comandos",
     "search": "Buscar comandos",
@@ -133,7 +134,7 @@
     "invalid": "JSX inválido. Revisá las etiquetas y comillas.",
     "simplify": "Simplificá el árbol.",
     "tags": "Usá etiquetas HTML permitidas y texto sin expresiones.",
-    "attribute": "Atributo inválido. Usá valores de texto o números.",
+    "attribute": "Revisá que el atributo esté permitido en esta etiqueta y que su valor sea válido.",
     "children": "Esta etiqueta no admite hijos.",
     "duplicate": "Key repetida: "
   }

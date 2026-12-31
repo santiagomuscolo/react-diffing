@@ -1,6 +1,9 @@
 import { t } from '../../i18n'
 import type { icon } from '../icons'
 
+const combiningMarksPattern = /\p{M}/gu
+const searchWordSeparator = /\s+/
+
 export interface Command {
   label: string
   symbol: Parameters<typeof icon>[0]
@@ -59,11 +62,11 @@ export function commands(get: (id: string) => HTMLElement): Command[] {
 }
 
 function normalize(text: string) {
-  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  return text.toLowerCase().normalize('NFD').replace(combiningMarksPattern, '')
 }
 
 export function filterCommands(items: Command[], query: string) {
-  const words = normalize(query.trim()).split(/\s+/)
+  const words = normalize(query.trim()).split(searchWordSeparator)
   return items.filter(item => {
     const text = normalize(item.label + ' ' + item.aliases)
     return words.every(word => text.includes(word))

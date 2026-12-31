@@ -1,3 +1,22 @@
+#github {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  color: var(--foreground);
+  border-radius: 8px;
+}
+#github::before {
+  content: '';
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  mask: url('/github.svg') center / contain no-repeat;
+}
+#github:is(:hover, :focus-visible) { color: var(--color-accent-pink) }
+@media (max-width: 440px) {
+  #github { flex-basis: 32px }
+}
 header { background: var(--surface); border-bottom: 1px solid var(--line) }
 header .wrap { height: 72px; gap: 16px }
 h1 { font-size: 22px; letter-spacing: -.8px }

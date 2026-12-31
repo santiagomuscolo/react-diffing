@@ -17,11 +17,11 @@
 @media (max-width: 520px) {
   header #help { font-size: 0; gap: 0; padding: 0 9px }
 }
-@media (max-width: 405px) {
+@media (max-width: 440px) {
   header h1 { gap: 4px; font-size: 16px }
   #languages button { width: 32px }
   header #theme { width: 34px }
 }
-@media (max-width: 345px) {
+@media (max-width: 355px) {
   header h1 img { display: none }
 }

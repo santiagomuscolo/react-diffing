@@ -4,7 +4,7 @@ export interface SyntaxNode {
   type: string
   loc: { start: { line: number } }
   name?: string
-  value?: string | number
+  value?: string | number | boolean
   expression?: SyntaxNode
   openingElement?: {
     name: SyntaxNode

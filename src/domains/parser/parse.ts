@@ -1,24 +1,14 @@
 import { h, type VNode } from '../vdom'
-import { attributes, maxDepth, maxNodes, tags } from './constants'
+import { isValidTag, isVoidElement } from '../html'
+import { maxDepth, maxNodes } from './constants'
+import { readProps } from './readProps'
 import { InputError } from './errors'
 import { readRoot } from './syntax'
 import type { SyntaxNode } from './types'
 
-function readProps(node: SyntaxNode) {
-  const props: Record<string, string | number> = {}
-  for (const attr of node.openingElement!.attributes) {
-    const name = attr.name?.name
-    const key = name === 'className' ? 'class' : name
-    const literal = attr.value?.type === 'JSXExpressionContainer' ? attr.value.expression : attr.value
-    const value = literal?.value
-    if (!key || !attributes.includes(key) || Object.hasOwn(props, key) || literal?.type !== 'Literal'
-      || (typeof value !== 'string' && typeof value !== 'number')) {
-      throw new InputError('attribute', attr.loc.start.line)
-    }
-    props[key] = value
-  }
-  return props
-}
+const lineBreakWithIndentation = /[ \t]*\r?\n[ \t]*/g
+const leadingOrTrailingSpace = /^ | $/g
+const whitespaceOnlyMultilineText = /^\s*\n\s*$/
 
 export function parse(source: string, lines?: Map<string, number>, ranges?: Map<string, [number, number]>): VNode {
   const root = readRoot(source)
@@ -30,19 +20,19 @@ export function parse(source: string, lines?: Map<string, number>, ranges?: Map<
     lines?.set(path.join('.'), line)
     ranges?.set(path.join('.'), [node.start, node.end])
     if (node.type === 'JSXText') {
-      return String(node.value).replace(/[ \t]*\r?\n[ \t]*/g, ' ').replace(/^ | $/g, match =>
+      return String(node.value).replace(lineBreakWithIndentation, ' ').replace(leadingOrTrailingSpace, match =>
         String(node.value).includes('\n') ? '' : match)
     }
     const tag = node.openingElement?.name.name
-    if (node.type !== 'JSXElement' || !tag || !tags.includes(tag)) {
+    if (node.type !== 'JSXElement' || !tag || !isValidTag(tag)) {
       throw new InputError('tags', line)
     }
-    const props = readProps(node)
+    const props = readProps(tag, node.openingElement!.attributes)
     const children: VNode[] = []
     const keys = new Set<string>()
     for (const child of node.children!) {
-      if (child.type === 'JSXText' && /^\s*\n\s*$/.test(String(child.value))) continue
-      if (tag === 'br' || tag === 'hr') throw new InputError('children', line)
+      if (child.type === 'JSXText' && whitespaceOnlyMultilineText.test(String(child.value))) continue
+      if (isVoidElement(tag)) throw new InputError('children', line)
       const result = visit(child, [...path, children.length])
       if (typeof result !== 'string' && result.key !== undefined) {
         const key = String(result.key)

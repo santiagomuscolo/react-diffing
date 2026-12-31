@@ -1,20 +1,23 @@
+import { templateKeyPattern } from './patterns'
 import { expect, it, vi } from 'vitest'
 import { setup } from '../app/testing/setup'
 import es from './dictionaries/es.json'
 import en from './dictionaries/en.json'
 import { template } from '../app/template'
 
+const interpolationVariablePattern = /{{\w+}}/g
+
 it('covers every template binding and uses the same keys and variables in both languages', () => {
   function schema(dictionary: Record<string, Record<string, string>>) {
     return Object.fromEntries(Object.entries(dictionary).flatMap(([group, entries]) =>
       Object.entries(entries).map(([name, text]) => {
         expect(text.trim()).not.toBe('')
-        return [group + '.' + name, text.match(/{{\w+}}/g)?.sort() ?? []]
+        return [group + '.' + name, text.match(interpolationVariablePattern)?.sort() ?? []]
       })))
   }
   const keys = schema(es)
   expect(schema(en)).toEqual(keys)
-  for (const [, key] of template.matchAll(/{{([\w.]+)}}/g)) expect(Object.hasOwn(keys, key)).toBe(true)
+  for (const [, key] of template.matchAll(templateKeyPattern)) expect(Object.hasOwn(keys, key)).toBe(true)
 })
 
 it('changes language without restarting the workspace', () => {
