@@ -32,5 +32,11 @@ export function createSimulation(
     pending = setTimeout(commit, DOM_DELAY_MS)
   }
 
-  return { update, dispose: () => clearTimeout(pending) }
+  function reset() {
+    clearTimeout(pending)
+    mounted = undefined
+    draft = undefined
+  }
+
+  return { update, reset, dispose: () => clearTimeout(pending) }
 }

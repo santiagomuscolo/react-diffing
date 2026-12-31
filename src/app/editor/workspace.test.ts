@@ -37,11 +37,11 @@ it('keeps the first hint until a mutation and announces sync and diff labels', (
   const { app, source, edit } = setup()
   const changes = app.querySelector('#changes')!
   const status = app.querySelector('#status')!
-  const hint = 'Cambiá Pera por Manzana y fijate qué nodo se actualiza'
+  const hint = 'Cambiá Espada por Espada +1 y fijate qué nodo se actualiza'
   expect(changes.textContent).toContain(hint)
   edit(source.value + '\n')
   expect(changes.textContent).toContain(hint)
-  edit(source.value.replace('Pera', 'Manzana'))
+  edit(source.value.replace('Espada', 'Espada +1'))
   expect(status.textContent).toBe('Actualizando…')
   vi.advanceTimersByTime(350)
   expect(status.textContent).toBe('En vivo')

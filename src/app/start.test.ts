@@ -22,6 +22,6 @@ it('starts with one populated editor and no playback or run controls', () => {
   expect(app.querySelector('#run, #play, #progress, .tabs')).toBeNull()
   expect(app.querySelector('#preview')).toBeNull()
   expect(app.textContent).not.toContain('Vista previa')
-  expect(source.value).toContain('Pera')
+  expect(source.value).toContain('Espada')
   expect(dom.querySelectorAll('li')).toHaveLength(2)
 })

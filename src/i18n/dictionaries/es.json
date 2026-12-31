@@ -91,7 +91,7 @@
     "back": "Anterior",
     "editortitle": "Empezá por el JSX",
     "editortext": "Cambiá una palabra entre dos etiquetas. El editor actualiza los árboles mientras escribís y conserva la última versión válida si el código queda incompleto.",
-    "editorhint": "Probá cambiar Pera por Kiwi en el ejemplo inicial.",
+    "editorhint": "Probá cambiar Espada por Espada +1 en el ejemplo inicial.",
     "virtualtitle": "Seguí el cambio en el Virtual DOM",
     "virtualtext": "El simulador compara el árbol anterior con el nuevo. Si solo cambiaste una palabra, vas a ver el nodo de texto resaltado en rosa.",
     "virtualhint": "Pasá el cursor por un nodo para ubicarlo en el código. Hacé clic para fijarlo.",
@@ -99,7 +99,7 @@
     "livetext": "Los {{delay}} ms de espera son una pausa didáctica del simulador. Así podés ver cómo cambia primero el Virtual DOM y después se actualiza el DOM real. React no impone esa espera.",
     "livehint": "Usá la rueda para acercarte o hacé doble clic en un nodo para centrarlo.",
     "changestitle": "Leé el último cambio",
-    "changestext": "El rojo muestra el valor anterior y el verde, el nuevo. Cambiar Pera por Kiwi produce una mutación TEXT y conserva todos los nodos.",
+    "changestext": "El rojo muestra el valor anterior y el verde, el nuevo. Cambiar Espada por Espada +1 produce una mutación TEXT y conserva todos los nodos.",
     "changeshint": "Pasá el cursor por cada métrica para ver qué cuenta. Abrí Historial para revisar los últimos 20 cambios de esta pestaña.",
     "finish": "Finalizar",
     "next": "Siguiente",
@@ -125,7 +125,7 @@
     "REPLACE": "Cambió el tipo o la clave. Se reconstruyó toda la rama.",
     "before": "Antes",
     "after": "Después",
-    "hint": "Cambiá Pera por Manzana y fijate qué nodo se actualiza.",
+    "hint": "Cambiá Espada por Espada +1 y fijate qué nodo se actualiza.",
     "empty": "El DOM no necesitó cambios."
   },
   "errors": {

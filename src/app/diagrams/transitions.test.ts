@@ -26,7 +26,7 @@ it('links visible nodes only until the pending edit is committed', () => {
       return new DOMRect(left + 130, 40, 80, 40)
     })
   try {
-    edit(source.value.replace('Pera', 'Kiwi'))
+    edit(source.value.replace('Espada', 'Espada +1'))
     expect(app.querySelector('.transfer path')).not.toBeNull()
     vi.advanceTimersByTime(350)
     expect(app.querySelector('.transfer')).toBeNull()
@@ -40,9 +40,9 @@ it('animates moves and fades removed nodes without leaving interactive copies', 
   Object.defineProperty(SVGElement.prototype, 'animate', { value: animate, configurable: true })
   try {
     const { app, edit } = setup()
-    edit('<ul><li key="mango">Mango</li><li key="pera">Pera</li></ul>')
+    edit('<ul><li key="potion">Poción</li><li key="sword">Espada</li></ul>')
     expect(animate).toHaveBeenCalled()
-    edit('<ul><li key="pera">Pera</li></ul>')
+    edit('<ul><li key="sword">Espada</li></ul>')
     expect(app.querySelector('#virtual .leaving [data-operation="REMOVE"]')).not.toBeNull()
     expect(app.querySelector('#virtual .leaving [data-path]')).toBeNull()
   } finally {
@@ -51,10 +51,10 @@ it('animates moves and fades removed nodes without leaving interactive copies', 
 })
 
 it.each([
-  ['<ul title="hi"><li key="pera">Pera</li><li key="mango">Mango</li></ul>', 'UPDATE'],
-  ['<ul><li key="pera">A</li><li key="mango">Mango</li></ul>', 'TEXT'],
-  ['<ul><li key="mango">Mango</li><li key="pera">Pera</li></ul>', 'MOVE'],
-  ['<ul><li key="pera">Pera</li></ul>', 'REMOVE'],
+  ['<ul title="hi"><li key="sword">Espada</li><li key="potion">Poción</li></ul>', 'UPDATE'],
+  ['<ul><li key="sword">A</li><li key="potion">Poción</li></ul>', 'TEXT'],
+  ['<ul><li key="potion">Poción</li><li key="sword">Espada</li></ul>', 'MOVE'],
+  ['<ul><li key="sword">Espada</li></ul>', 'REMOVE'],
   ['<p>Hola</p>', 'REPLACE'],
 ])('signals the operation for %s', (source, operation) => {
   const { app, edit } = setup()
@@ -68,10 +68,10 @@ it.each([
 it('highlights the final position of an edited child after a move', () => {
   const { app, edit, dom } = setup()
   const first = dom.querySelector('li')
-  edit('<ul><li key="mango">Mango</li><li key="pera">Pera roja</li></ul>')
+  edit('<ul><li key="potion">Poción</li><li key="sword">Espada roja</li></ul>')
   vi.advanceTimersByTime(350)
   expect(dom.querySelectorAll('li')[1]).toBe(first)
-  expect(app.querySelector('#live [data-path="1.0"].active')?.textContent).toContain('Pera roja')
+  expect(app.querySelector('#live [data-path="1.0"].active')?.textContent).toContain('Espada roja')
   expect(app.querySelector('#changes')?.textContent).toContain('MOVE')
   expect(app.querySelector('#changes')?.textContent).toContain('TEXT')
 })

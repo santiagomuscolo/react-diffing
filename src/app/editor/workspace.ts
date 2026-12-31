@@ -2,20 +2,23 @@ import { t } from '../../i18n'
 import { bindEditor } from '../../domains/editor'
 import { InputError, parseDocument, type ParsedDocument } from '../../domains/parser'
 import { bindRestore } from './restore'
+import { initialSource, isInitialSource } from '../../examples/initial'
 
 interface WorkspaceOptions {
   signal: AbortSignal
   source: string
+  resetSimulation(): void
   select(path: string | undefined, pin: boolean): void
   update(document: ParsedDocument, synced: () => void): void
 }
 
-export function bindWorkspace(app: HTMLElement, { source, select, update, signal }: WorkspaceOptions) {
+export function bindWorkspace(app: HTMLElement, { source, select, update, signal, resetSimulation }: WorkspaceOptions) {
   const error = app.querySelector<HTMLElement>('#error')!
   const status = app.querySelector<HTMLElement>('#status')!
   let draft: ParsedDocument | undefined
   let issue: InputError | undefined
   let updating = false
+  let translating = false
 
   function feedback() {
     if (issue) {
@@ -30,7 +33,7 @@ export function bindWorkspace(app: HTMLElement, { source, select, update, signal
   }
 
   function change(code: string) {
-    dismissUndo()
+    if (!translating) dismissUndo()
     try {
       draft = parseDocument(code)
     } catch (e) {
@@ -59,6 +62,15 @@ export function bindWorkspace(app: HTMLElement, { source, select, update, signal
   const dismissUndo = bindRestore(app, editor.read, editor.replace, signal)
   app.addEventListener('languagechange', () => {
     editor.setLanguage()
+    if (isInitialSource(editor.read())) {
+      resetSimulation()
+      translating = true
+      try {
+        editor.replace(initialSource())
+      } finally {
+        translating = false
+      }
+    }
     feedback()
   }, { signal })
 

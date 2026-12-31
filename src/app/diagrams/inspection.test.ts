@@ -6,10 +6,10 @@ afterEach(() => { vi.useRealTimers() })
 
 it('follows a pin from the old DOM through two uncommitted reorderings', () => {
   const { app, edit } = setup()
-  edit('<ul><li key="mango">Mango</li><li key="pera">Pera</li></ul>', 50)
+  edit('<ul><li key="potion">Poción</li><li key="sword">Espada</li></ul>', 50)
   app.querySelector('#live [data-path="0.0"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
   expect(app.querySelector('#virtual .pinned')?.getAttribute('data-path')).toBe('1.0')
-  edit('<ul><li key="a">A</li><li key="mango">Mango</li><li key="pera">Pera</li></ul>')
+  edit('<ul><li key="a">A</li><li key="potion">Poción</li><li key="sword">Espada</li></ul>')
   expect(app.querySelector('#live .pinned')?.getAttribute('data-path')).toBe('0.0')
   expect(app.querySelector('#virtual .pinned')?.getAttribute('data-path')).toBe('2.0')
   vi.advanceTimersByTime(350)
@@ -59,7 +59,7 @@ it('keeps the pinned DOM item across edits and clears it on deletion', () => {
   const { app, edit } = setup()
   app.querySelector('#live [data-path="0"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
   expect(app.querySelector('#virtual .inspected')?.getAttribute('data-path')).toBe('0')
-  edit('<ul><li key="mango">Mango</li><li key="pera">Pera</li></ul>')
+  edit('<ul><li key="potion">Poción</li><li key="sword">Espada</li></ul>')
   expect(app.querySelector('#virtual .inspected')?.getAttribute('data-path')).toBe('1')
   expect(app.querySelector('#live .inspected')?.getAttribute('data-path')).toBe('0')
   vi.advanceTimersByTime(350)
@@ -71,21 +71,21 @@ it('keeps the pinned DOM item across edits and clears it on deletion', () => {
 
 it('can inspect from the DOM diagram and clears the highlight on exit', () => {
   const { app } = setup()
-  const mango = app.querySelector('#live [data-path="1"]')!
-  mango.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+  const potion = app.querySelector('#live [data-path="1"]')!
+  potion.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
   expect(app.querySelector('#virtual .inspected')?.getAttribute('data-path')).toBe('1')
   expect(app.querySelector('#live .inspected')?.getAttribute('data-path')).toBe('1')
-  mango.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }))
+  potion.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }))
   expect(app.querySelector('.inspected')).toBeNull()
 })
 
 it('tracks a hovered key across different paths and pins it through the commit', () => {
   const { app, edit } = setup()
-  edit('<ul>\n<li key="mango">Mango</li>\n<li key="pera">Pera</li>\n</ul>')
+  edit('<ul>\n<li key="potion">Poción</li>\n<li key="sword">Espada</li>\n</ul>')
   const group = app.querySelector('#virtual [data-path="1"]')!
   group.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
   expect(app.querySelector('#live .inspected')?.getAttribute('data-path')).toBe('0')
-  expect(app.querySelector('#inspector [aria-current]')?.getAttribute('title')).toContain('key=pera')
+  expect(app.querySelector('#inspector [aria-current]')?.getAttribute('title')).toContain('key=sword')
   expect(app.querySelector('#inspector')?.textContent).toContain('Línea 3')
   group.dispatchEvent(new MouseEvent('click', { bubbles: true }))
   group.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }))

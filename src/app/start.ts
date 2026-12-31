@@ -1,6 +1,6 @@
 import { createHistory } from '../domains/history'
 import { bindVisualizer } from '../domains/visualizer'
-import { initialSource } from '../examples/initial'
+import { initialSource, isInitialSource } from '../examples/initial'
 import { bindLanguage } from './header/language'
 import { bindChanges } from './changes/panel'
 import { bindWorkspace } from './editor/workspace'
@@ -20,9 +20,10 @@ export function start(app: HTMLElement, dom = document.createElement('div')) {
   bindTheme(app.querySelector('#theme')!)
   bindPalette(app, signal)
 
-  const history = createHistory(initialSource)
+  const history = createHistory(initialSource())
+  if (isInitialSource(history.source)) history.remember(initialSource())
   const refreshHistory = bindHistory(app, history, signal)
-  const showChanges = bindChanges(app, !history.entries.length && history.source === initialSource, signal)
+  const showChanges = bindChanges(app, !history.entries.length && isInitialSource(history.source), signal)
   const visualizer = bindVisualizer(app, path => workspace.highlight(path), signal)
   const simulation = createSimulation(dom, visualizer, result => {
     showChanges(result)
@@ -34,6 +35,7 @@ export function start(app: HTMLElement, dom = document.createElement('div')) {
   const workspace = bindWorkspace(app, {
     signal,
     source: history.source,
+    resetSimulation: simulation.reset,
     select: visualizer.select,
     update(document, synced) {
       history.remember(document.source)

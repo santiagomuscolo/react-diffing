@@ -76,7 +76,7 @@ it('keeps only text and numbers, recovers from damaged storage and works without
   const key = sessionStorage.key(0)!
   expect(sessionStorage.getItem(key)).not.toContain('"children"')
   sessionStorage.setItem(key, '{')
-  expect(setup().source.value).toBe(initialSource)
+  expect(setup().source.value).toBe(initialSource())
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error() })
   const lab = setup()
   lab.edit('<p>X</p>')

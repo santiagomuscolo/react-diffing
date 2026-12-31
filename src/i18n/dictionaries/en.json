@@ -91,7 +91,7 @@
     "back": "Previous",
     "editortitle": "Start with JSX",
     "editortext": "Change a word between tags. The trees update as you type and keep the last valid version if the code is incomplete.",
-    "editorhint": "Try changing Pera to Kiwi in the initial example.",
+    "editorhint": "Try changing Sword to Sword +1 in the initial example.",
     "virtualtitle": "Follow the change in the Virtual DOM",
     "virtualtext": "The simulator compares the previous tree with the new one. If you change a word, the text node is highlighted in pink.",
     "virtualhint": "Hover over a node to find it in the code. Click to pin it.",
@@ -99,7 +99,7 @@
     "livetext": "The simulator pauses for {{delay}} ms so you can see the Virtual DOM change before the real DOM updates. React does not impose this delay.",
     "livehint": "Use the wheel to zoom or double-click a node to center it.",
     "changestitle": "Read the latest change",
-    "changestext": "Red shows the old value and green shows the new one. Changing Pera to Kiwi produces a TEXT mutation and preserves all nodes.",
+    "changestext": "Red shows the old value and green shows the new one. Changing Sword to Sword +1 produces a TEXT mutation and preserves all nodes.",
     "changeshint": "Hover over a metric to see what it counts. Open History to review the last 20 changes in this tab.",
     "finish": "Finish",
     "next": "Next",
@@ -125,7 +125,7 @@
     "REPLACE": "The type or key changed. The entire branch was rebuilt.",
     "before": "Before",
     "after": "After",
-    "hint": "Change Pera to Manzana and see which node updates.",
+    "hint": "Change Sword to Sword +1 and see which node updates.",
     "empty": "The DOM needed no changes."
   },
   "errors": {

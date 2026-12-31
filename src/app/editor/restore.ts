@@ -22,8 +22,9 @@ export function bindRestore(app: HTMLElement, read: () => string, replace: (code
   }, { signal })
   restore.onclick = () => {
     const previous = read()
-    if (previous === initialSource) return
-    replace(initialSource)
+    const example = initialSource()
+    if (previous === example) return
+    replace(example)
     draft = previous
     notice.textContent = t('editor.restored')
     undo.hidden = false

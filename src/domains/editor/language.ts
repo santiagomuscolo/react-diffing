@@ -4,6 +4,7 @@ import { language } from './constants'
 
 const tagStartPattern = /<\/?[\w-]+/
 const textOutsideTags = /[^<]+/
+const lineCommentPattern = /^\s*\/\/.*/
 const tagEndPattern = /\/?>/
 const quotedAttributeValue = /"[^"]*"|'[^']*'/
 const attributeTokenPattern = /\w+/
@@ -11,7 +12,7 @@ const attributeTokenPattern = /\w+/
 monaco.languages.register({ id: language })
 monaco.languages.setMonarchTokensProvider(language, {
   tokenizer: {
-    root: [[tagStartPattern, 'tag', '@tag'], [textOutsideTags, '']],
+    root: [[lineCommentPattern, 'comment'], [tagStartPattern, 'tag', '@tag'], [textOutsideTags, '']],
     tag: [[tagEndPattern, 'tag', '@pop'], [quotedAttributeValue, 'string'], [attributeTokenPattern, 'attribute']],
   },
 })

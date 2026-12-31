@@ -32,12 +32,12 @@ it('folds one keyed branch independently and follows it across a reorder', () =>
   expect(app.querySelector('#virtual [data-path="0.0"]')).toBeNull()
   expect(app.querySelector('#virtual [data-fold="0"]')?.textContent).toContain('+1')
   expect(app.querySelector('#live [data-path="0.0"]')).not.toBeNull()
-  expect(dom.querySelector('li')?.textContent).toBe('Pera')
-  edit('<ul><li key="mango">Mango</li><li key="pera">Pera roja</li></ul>')
+  expect(dom.querySelector('li')?.textContent).toBe('Espada')
+  edit('<ul><li key="potion">Poción</li><li key="sword">Espada roja</li></ul>')
   vi.advanceTimersByTime(350)
   expect(app.querySelector('#virtual [data-path="1.0"]')).toBeNull()
   click('1')
-  expect(app.querySelector('#virtual [data-path="1.0"]')?.textContent).toContain('Pera roja')
+  expect(app.querySelector('#virtual [data-path="1.0"]')?.textContent).toContain('Espada roja')
 })
 
 it('zooms independently with the wheel until linking both panels', () => {
