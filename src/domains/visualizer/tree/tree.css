@@ -1,0 +1,30 @@
+#live[aria-busy="true"] .active rect { fill: var(--surface); stroke: var(--outline); filter: none }
+#live[aria-busy="true"] .active text { fill: var(--foreground) }
+.tree svg { display: block; overflow: visible }
+.tree path { fill: none; stroke: var(--edge); stroke-width: 1.7 }
+.tree rect { fill: var(--surface); stroke: var(--outline); stroke-width: 1.25; filter: drop-shadow(0 2px 2px #1717170c) }
+.tree text { fill: var(--foreground); font: 600 14px var(--mono); text-anchor: middle }
+.tree .detail { fill: var(--muted); font: 11px var(--mono) }
+.literal rect { fill: var(--literal); stroke: var(--outline) }
+.literal text { fill: var(--secondary) }
+.active rect {
+  fill: var(--op-bg);
+  stroke: var(--op-color);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--op-color) 25%, transparent));
+}
+.active text { fill: var(--op-color) }
+.tree .leaving { position: absolute; pointer-events: none }
+.tree [data-path] { cursor: pointer; outline: none }
+.tree [data-path]:focus-visible rect { stroke: var(--color-accent-pink); stroke-width: 3 }
+@media (prefers-reduced-motion: no-preference) {
+  .tree [data-path] { transition: opacity 120ms }
+}
+.tree [data-fold] { cursor: pointer; outline: none }
+.tree [data-fold] rect { fill: var(--surface); stroke: var(--outline) }
+.tree [data-fold] text { fill: var(--muted); font-size: 12px }
+.tree [data-fold]:is(:hover,:focus-visible,[aria-expanded=false]) rect {
+  stroke: var(--color-accent-pink);
+  fill: var(--pink-soft);
+}
+.tree [data-fold]:is(:hover,:focus-visible,[aria-expanded=false]) text { fill: var(--pink-ink) }

@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { expect, it } from 'vitest'
 import { diff, EventType } from '../reconciler'
 import { h, type VNode } from '../vdom'

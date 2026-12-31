@@ -1,16 +1,17 @@
 import { parse } from '../parser'
 import { historyLimit, sessionKey } from './constants'
-import type { HistoryEntry, Session, Snapshot } from './types'
+import type { Session } from './types'
+import type { ChangeRecord, Commit } from '../renderer'
 
 const count = (n: number) => Number.isSafeInteger(n) && n >= 0
 
-function validRecord({ change, before, after }: Snapshot) {
+function validRecord({ change, before, after }: ChangeRecord) {
   return ['TEXT', 'MOVE', 'UPDATE', 'CREATE', 'REMOVE', 'REPLACE'].includes(change.type)
     && Array.isArray(change.path) && change.path.every(count)
     && [before, after].every(value => value === undefined || typeof value === 'string')
 }
 
-function validEntry({ records, metrics }: HistoryEntry) {
+function validEntry({ records, metrics }: Commit) {
   return Array.isArray(records) && records.length > 0 && records.every(validRecord)
     && metrics.mutations === records.length
     && [metrics.nodes, metrics.comparisons, metrics.reused].every(count)
@@ -28,7 +29,7 @@ export function loadSession(fallback: string): Session {
     if (Array.isArray(saved.entries) && saved.entries.length <= historyLimit && saved.entries.every(validEntry)) {
       session.entries = saved.entries
     }
-  } catch { /* Unavailable or malformed session. */ }
+  } catch {}
   return session
 }
 
@@ -36,7 +37,6 @@ export function saveSession(session: Session) {
   try {
     sessionStorage.setItem(sessionKey, JSON.stringify(session))
   } catch {
-    // Avoid restoring stale entries after a quota error.
-    try { sessionStorage.removeItem(sessionKey) } catch { /* Storage disabled. */ }
+    try { sessionStorage.removeItem(sessionKey) } catch {}
   }
 }

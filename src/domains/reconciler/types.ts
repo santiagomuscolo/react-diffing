@@ -1,7 +1,6 @@
 import type { Attributes, VNode } from '../vdom'
 import type { EventType } from './constants'
 
-/** Child indices from the root, including text nodes. The root itself is []. */
 export type NodePath = readonly number[]
 
 export interface ChildVisitor {
@@ -28,7 +27,6 @@ export type Mutation = Readonly<
 export interface Comparison {
   readonly type: typeof EventType.Compare
   readonly path: NodePath
-  /** Only present when the node occupies a different path in the new VDOM. */
   readonly nextPath?: NodePath
 }
 

@@ -1,8 +1,8 @@
-import type { Mutation } from '../reconciler'
+import type { UpdatePlan } from '../reconciler'
 import type { Key, VNode } from '../vdom'
 import { mount } from './mount'
 import { recordChange } from './recordChange'
-import type { ReconciliationMetrics } from './types'
+import type { Commit } from './types'
 
 function collect(container: Element) {
   const nodes = new Set<Node>()
@@ -13,13 +13,11 @@ function collect(container: Element) {
 
 export function reconcileDom(
   container: Element,
-  changes: readonly Mutation[],
-  comparisons: number,
+  { changes, comparisons }: Pick<UpdatePlan, 'changes' | 'comparisons'>,
   previousTree: VNode | undefined,
   nextTree: VNode,
-) {
+): Commit {
   const previous = collect(container)
-  // Keys belong to the VDOM. Track them by identity across sibling moves.
   const keys = new WeakMap<Node, Key>()
   function index(node: Node, tree: VNode) {
     if (typeof tree === 'string') return
@@ -34,8 +32,8 @@ export function reconcileDom(
   for (const node of current) {
     if (previous.has(node)) reused++
   }
-  const metrics: ReconciliationMetrics = {
-    nodes: current.size, comparisons, mutations: records.length, reused,
+  return {
+    records,
+    metrics: { nodes: current.size, comparisons, mutations: records.length, reused },
   }
-  return { records, metrics }
 }

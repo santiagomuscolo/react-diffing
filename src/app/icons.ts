@@ -1,10 +1,11 @@
 import {
-  Search, Copy,
+  Search, Copy, Languages,
   createElement, Activity, GitCompare, RefreshCw, ArrowLeft, ArrowRight, Lightbulb, Expand, Compass, Link2, List, Maximize, Minus, Moon,
   Network, PanelsTopLeft, Plus, RotateCcw, Sun, X, History, Trash2,
 } from 'lucide'
 
 const icons = {
+  language: Languages,
   search: Search,
   copy: Copy,
   clock: History,

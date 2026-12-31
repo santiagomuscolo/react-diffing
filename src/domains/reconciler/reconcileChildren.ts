@@ -4,7 +4,6 @@ import { moveChildren } from './moveChildren'
 import type { ChildVisitor } from './types'
 
 function indexChildren(children: readonly VNode[]) {
-  // Explicit keys are strings, so key="0" cannot collide with unkeyed position 0.
   const indices = new Map<string | number, number>()
   children.forEach((child, index) => {
     const identity = keyOf(child) ?? index
@@ -25,7 +24,6 @@ export function reconcileChildren(
   const retained = new Set<number>()
   const additions: number[] = []
 
-  // Compare while the DOM still has its original sibling indices.
   for (const [identity, nextIndex] of nextIndices) {
     const index = previousIndices.get(identity)
     if (index === undefined) {

@@ -8,7 +8,7 @@ export const tourTemplate = `
     <div class="tour-heading">
       <span id="tour-counter"></span>
       <div class="tour-steps" aria-hidden="true">${steps.map(() => '<span></span>').join('')}</div>
-      <button id="tour-close" aria-label="Cerrar guía">${icon('close')}</button>
+      <button id="tour-close" aria-label="{{tour.close}}">${icon('close')}</button>
     </div>
     <div aria-live="polite" aria-atomic="true">
       <h2 id="tour-title"></h2>
@@ -16,8 +16,8 @@ export const tourTemplate = `
       <p id="tour-hint">${icon('idea')}<span></span></p>
     </div>
     <div class="tour-actions">
-      <button id="tour-skip">Omitir</button>
-      <button id="tour-back" aria-label="Anterior" title="Anterior">${icon('back')}</button>
+      <button id="tour-skip">{{tour.skip}}</button>
+      <button id="tour-back" aria-label="{{tour.back}}" title="{{tour.back}}">${icon('back')}</button>
       <button id="tour-next" autofocus><span></span>${icon('forward')}</button>
     </div>
   </section>

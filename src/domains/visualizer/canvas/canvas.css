@@ -1,0 +1,84 @@
+.trees { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.trees section + section { border-left: 1px solid var(--line) }
+.trees { position: relative }
+.trees h2 { border-bottom: 1px solid var(--line) }
+.trees h2 .icon { color: var(--pink-ink) }
+.trees section:nth-child(2) h2 .icon { color: var(--color-accent-pink) }
+.tree {
+  position: relative;
+  background: radial-gradient(var(--dot) .85px, transparent 1px) center / 16px 16px var(--diagram);
+  display: grid;
+  place-items: safe center;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline) transparent;
+  cursor: grab;
+  user-select: none;
+  grid-template-columns: minmax(0, 1fr);
+  height: clamp(320px, 50vh, 620px);
+  padding: 0 8px;
+}
+@media (max-width: 650px) {
+  .trees { grid-template-columns: 1fr }
+  .trees section + section { border-left: none; border-top: 1px solid var(--line) }
+  .tree { height: 272px }
+}
+.tree:active { cursor: grabbing }
+.zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  gap: 3px;
+  border-top: 1px solid var(--line);
+}
+.zoom button { height: 32px; min-width: 34px; border: 0; padding: 0 9px; font-size: 18px }
+.zoom-value { font: 14px var(--mono); min-width: 60px }
+.zoom button.zoom-fit { font-size: 16px; gap: 6px; margin-left: 10px }
+.zoom-fit .icon { width: 16px }
+.zoom-fit[aria-pressed=true] { background: var(--pink-soft); color: var(--pink-ink) }
+.diagram { min-width: 0; background: var(--surface) }
+.diagram h2 button {
+  border: 0;
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  flex-shrink: 0;
+  background: transparent;
+}
+.diagram h2 button:first-of-type { margin-left: auto }
+.diagram h2 button .icon { color: var(--muted) !important; width: 17px }
+.diagram h2 button:hover, .diagram h2 button[aria-pressed=true] { background: var(--pink-tint) }
+.diagram h2 button[aria-pressed=true] .icon { color: var(--pink-ink) !important }
+.diagram.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr) auto;
+}
+.diagram.expanded .tree { height: 100% }
+body:has(.diagram.expanded) { overflow: hidden }
+.viewport { position: relative; min-height: 0 }
+.viewport .minimap[hidden] { display: none }
+.viewport .minimap {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: min(112px, 28%);
+  height: 68px;
+  padding: 5px;
+  background: var(--surface);
+  opacity: .93;
+  cursor: crosshair;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0002;
+}
+.minimap svg { width: 100%; height: 100%; fill: var(--muted); pointer-events: none }
+.minimap path { fill: none; stroke: var(--edge); stroke-width: 4px }
+.minimap span {
+  position: absolute;
+  border: 1px solid var(--color-accent-pink);
+  background: color-mix(in srgb, var(--color-accent-pink) 18%, transparent);
+  pointer-events: none;
+}

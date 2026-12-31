@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { assert, expect, it } from 'vitest'
 import { h } from '../vdom'
 import { createNode } from './createNode'

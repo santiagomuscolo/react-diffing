@@ -1,8 +1,10 @@
-# Diffing Lab · Mejoras pendientes
+# Diffing Lab · Estado de las mejoras
 
 La idea es que alguien pueda armar un ejemplo, entender qué pasó con cada nodo y compartir el resultado. Mantener el editor en vivo y los dos árboles como protagonistas.
 
-## 1. Compartir mediante URL
+## 1. Compartir mediante URL · En pausa
+
+La implementación se retiró por el tamaño de los enlaces. Actualmente se puede copiar el JSX con `Alt + C`. Se conserva la propuesta para una futura revisión.
 
 Agregar **Compartir** en la cabecera. Al pulsarlo, copiar un enlace con el JSX actual y mostrar una confirmación breve. Si falla el portapapeles, ofrecer el enlace para copiarlo a mano.
 
@@ -12,7 +14,7 @@ Agregar **Compartir** en la cabecera. Al pulsarlo, copiar un enlace con el JSX a
 
 **Prueba de aceptación** — Copiar un ejemplo con `Piña 🍍` y abrirlo en otra ventana. El editor debe recuperar el texto exacto y ambos árboles deben mostrar el mismo estado inicial.
 
-## 2. Identidad de nodos
+## 2. Identidad de nodos · Pendiente
 
 Al seleccionar un nodo, mostrar en la barra de detalle su identificador de sesión, su `key` si existe y su ruta actual. Por ejemplo, **Nodo #7 · key="pera" · [1] · Reutilizado**.
 
@@ -22,27 +24,27 @@ Al seleccionar un nodo, mostrar en la barra de detalle su identificador de sesi�
 
 **Prueba de aceptación** — Insertar Mango antes de Pera. Con claves estables, Pera conserva su identificador aunque cambie de posición. Sin claves, el primer elemento conserva su identificador y pasa a mostrar Mango.
 
-## 3. Historial de cambios
+## 3. Historial de cambios · Implementado
 
-Agregar **Historial** en el panel de último cambio. Abrir una lista desplegable con las últimas 20 reconciliaciones de la sesión, empezando por la más reciente.
+La pestaña **Historial** conserva las últimas 20 reconciliaciones de la sesión en `sessionStorage`, empezando por la más reciente.
 
 - Registrar una entrada por actualización aplicada al DOM que produzca mutaciones. Omitir el montaje inicial, las ediciones inválidas y los estados intermedios del período de espera.
-- Mostrar un resumen como **Hace 12 s · 1 movimiento · 5 nodos reutilizados**. Al expandirlo, mostrar el diff y las métricas de ese momento.
+- Mostrar un resumen como **1 movimiento · 5 nodos reutilizados**. Al expandirlo, mostrar el diff y las métricas de ese momento.
 - Guardar datos de texto y números sin retener referencias al DOM. Permitir vaciar el historial. Consultar una entrada deja intactos el editor y los árboles actuales.
 
 **Prueba de aceptación** — Hacer tres ediciones rápidas dentro de los 350 ms. Debe quedar una sola entrada. Al hacer otro cambio, el diff anterior debe seguir disponible sin alteraciones.
 
-## 4. Paleta de comandos
+## 4. Paleta de comandos · Implementada
 
 Abrir un buscador de acciones desde la cabecera o con `Ctrl/Cmd + K` fuera del editor. Respetar los atajos de Monaco cuando el editor tenga el foco.
 
-- Incluir ajustar cada árbol, vincular el zoom, cambiar el tema, abrir el tour, compartir el código y consultar el historial.
+- Incluir ajustar cada árbol, vincular el zoom, cambiar el tema o el idioma, abrir el tour, copiar el JSX y consultar el historial.
 - Reutilizar las acciones de los controles existentes. Aceptar búsquedas como “oscuro”, “zoom” o “copiar enlace”.
 - Usar las flechas para navegar, Enter para ejecutar y Escape para cerrar. Devolver el foco al control de origen al cancelar.
 
 **Prueba de aceptación** — Buscar “ajustar”, elegir el DOM real y comprobar que el zoom del VDOM se mantiene cuando los paneles están desvinculados.
 
-## 5. Detalles de producto
+## 5. Detalles de producto · Implementados
 
 - [x] **Primera edición.** En el panel vacío, sugerir “Cambiá Pera por Manzana y fijate qué nodo se actualiza”. Ocultar la pista al recibir el primer cambio.
 - [x] **Estado de sincronización.** Mostrar “Actualizando…” durante la espera del DOM real. Si el JSX queda incompleto, indicar que los árboles conservan la última versión válida.
@@ -52,8 +54,4 @@ Abrir un buscador de acciones desde la cabecera o con `Ctrl/Cmd + K` fuera del e
 
 **Prueba de aceptación** — Recorrer la primera edición, un error de JSX y una restauración usando solo el teclado. Verificar en ambos temas y en pantalla chica que los mensajes se lean sin tapar los árboles.
 
-## Orden sugerido
-
-Empezar por identidad de nodos para que el historial pueda guardar esos identificadores desde el principio. Seguir con compartir e historial, y sumar la paleta cuando estén disponibles las acciones. Incorporar los detalles de producto junto con cada función relacionada.
-
-Para cada mejora, escribir primero la prueba de comportamiento con Vitest, implementar por dominio y verificar las interacciones en el navegador.
+La estructura del proyecto y los comandos de prueba se encuentran en [README.md](README.md).

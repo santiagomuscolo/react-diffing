@@ -1,20 +1,14 @@
-﻿// @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { start } from '../start'
+import { DOM_DELAY_MS } from '../constants'
+import { setup as mountLab } from '../testing/setup'
 import { initialSource } from '../../examples/initial'
 
 beforeEach(() => { sessionStorage.clear(); vi.useFakeTimers() })
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers() })
 
 function setup() {
-  const app = document.createElement('div')
-  start(app)
-  const source = app.querySelector('textarea')!
-  function edit(value: string, delay = 350) {
-    source.value = value
-    source.dispatchEvent(new Event('input'))
-    vi.advanceTimersByTime(delay)
-  }
+  const { app, source, edit: input } = mountLab()
+  const edit = (code: string, delay = DOM_DELAY_MS) => input(code, delay)
   const click = (selector: string) => app.querySelector<HTMLElement>(selector)!.click()
   const entries = () => [...app.querySelectorAll<HTMLDetailsElement>('#history details')]
   return { app, edit, source, click, entries }

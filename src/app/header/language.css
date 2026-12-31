@@ -1,0 +1,27 @@
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+
+#languages { display: flex; align-items: center; font: 13px 'IBM Plex Mono', monospace; flex-shrink: 0 }
+#languages span { color: var(--muted); opacity: .35 }
+#languages button {
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+#languages [aria-pressed=true] { font-weight: 600; color: var(--foreground) }
+#languages button:is(:hover, :focus-visible) { color: var(--color-accent-pink) }
+@media (max-width: 520px) {
+  header #help { font-size: 0; gap: 0; padding: 0 9px }
+}
+@media (max-width: 405px) {
+  header h1 { gap: 4px; font-size: 16px }
+  #languages button { width: 32px }
+  header #theme { width: 34px }
+}
+@media (max-width: 345px) {
+  header h1 img { display: none }
+}

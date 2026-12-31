@@ -1,4 +1,7 @@
 import './style.css'
+import { detectLanguage } from './i18n'
 import { start } from './app/start'
 
-start(document.querySelector<HTMLElement>('#app')!)
+detectLanguage()
+const dispose = start(document.querySelector<HTMLElement>('#app')!)
+if (import.meta.hot) import.meta.hot.dispose(dispose)

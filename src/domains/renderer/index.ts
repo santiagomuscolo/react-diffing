@@ -1,4 +1,5 @@
 export { applyEvent } from './applyEvent'
 export { mount } from './mount'
 export { reconcileDom } from './reconcileDom'
-export type { ChangeRecord, ReconciliationMetrics } from './types'
+export type { ChangeRecord, ReconciliationMetrics, Commit } from './types'
+export { readDom } from './readDom'

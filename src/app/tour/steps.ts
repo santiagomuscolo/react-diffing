@@ -1,24 +1,25 @@
+import { t } from '../../i18n'
 import { DOM_DELAY_MS } from '../constants'
 
 export const steps = [
   {
-    id: 'editor', target: '.code-panel', title: 'Empezá por el JSX',
-    text: 'Cambiá una palabra entre dos etiquetas. El editor actualiza los árboles mientras escribís y conserva la última versión válida si el código queda incompleto.',
-    hint: 'Probá cambiar Pera por Kiwi en el ejemplo inicial.',
+    id: 'editor', target: '.code-panel', get title() { return t('tour.editortitle') },
+    get text() { return t('tour.editortext') },
+    get hint() { return t('tour.editorhint') },
   },
   {
-    id: 'virtual', target: '#virtual', title: 'Seguí el cambio en el Virtual DOM',
-    text: 'El simulador compara el árbol anterior con el nuevo. Si solo cambiaste una palabra, vas a ver el nodo de texto resaltado en rosa.',
-    hint: 'Pasá el cursor por un nodo para ubicarlo en el código. Hacé clic para fijarlo.',
+    id: 'virtual', target: '#virtual', get title() { return t('tour.virtualtitle') },
+    get text() { return t('tour.virtualtext') },
+    get hint() { return t('tour.virtualhint') },
   },
   {
-    id: 'live', target: '#live', title: 'Observá el DOM real',
-    text: `Los ${DOM_DELAY_MS} ms de espera son una pausa didáctica del simulador. Así podés ver cómo cambia primero el Virtual DOM y después se actualiza el DOM real. React no impone esa espera.`,
-    hint: 'Usá la rueda para acercarte o hacé doble clic en un nodo para centrarlo.',
+    id: 'live', target: '#live', get title() { return t('tour.livetitle') },
+    get text() { return t('tour.livetext', { delay: DOM_DELAY_MS }) },
+    get hint() { return t('tour.livehint') },
   },
   {
-    id: 'changes', target: '.changes-panel', title: 'Leé el último cambio',
-    text: 'El rojo muestra el valor anterior y el verde, el nuevo. Cambiar Pera por Kiwi produce una mutación TEXT y conserva todos los nodos.',
-    hint: 'Pasá el cursor por cada métrica para ver qué cuenta. Abrí Historial para revisar los últimos 20 cambios de esta pestaña.',
+    id: 'changes', target: '.changes-panel', get title() { return t('tour.changestitle') },
+    get text() { return t('tour.changestext') },
+    get hint() { return t('tour.changeshint') },
   },
 ] as const

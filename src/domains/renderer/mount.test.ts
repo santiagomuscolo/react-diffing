@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { expect, it } from 'vitest'
 import { h } from '../vdom'
 import { mount } from './mount'

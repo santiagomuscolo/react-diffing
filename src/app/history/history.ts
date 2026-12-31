@@ -1,5 +1,6 @@
+import { t } from '../../i18n'
 import type { createHistory, HistoryEntry } from '../../domains/history'
-import { showChanges } from '../changes'
+import { showChanges } from '../changes/render'
 import { summary } from './format'
 
 function makeRow(entry: HistoryEntry) {
@@ -10,12 +11,12 @@ function makeRow(entry: HistoryEntry) {
   showChanges(diff, entry.records, false)
   const stats = document.createElement('footer')
   const { nodes, comparisons, mutations, reused } = entry.metrics
-  stats.textContent = `Nodos ${nodes} · Comparaciones ${comparisons} · Mutaciones ${mutations} · Reutilizados ${reused}`
+  stats.textContent = `${t('metrics.nodes')} ${nodes} · ${t('metrics.comparisons')} ${comparisons} · ${t('metrics.mutations')} ${mutations} · ${t('metrics.reused')} ${reused}`
   row.append(heading, diff, stats)
   return row
 }
 
-export function bindHistory(app: HTMLElement, history: ReturnType<typeof createHistory>) {
+export function bindHistory(app: HTMLElement, history: ReturnType<typeof createHistory>, signal: AbortSignal) {
   const get = (id: string) => app.querySelector<HTMLElement>('#' + id)!
   const panel = get('history')
   const clear = get('clear-history')
@@ -32,7 +33,7 @@ export function bindHistory(app: HTMLElement, history: ReturnType<typeof createH
       rows.delete(entry)
     }
     if (!entries.length) {
-      panel.textContent = 'Todavía no hay cambios en esta sesión.'
+      panel.textContent = t('history.empty')
       return
     }
     if (panel.hidden) return
@@ -44,6 +45,13 @@ export function bindHistory(app: HTMLElement, history: ReturnType<typeof createH
       panel.prepend(row)
     }
   }
+
+  app.addEventListener('languagechange', () => {
+    for (const [entry, row] of rows) {
+      row.replaceChildren(...makeRow(entry).childNodes)
+    }
+    refresh()
+  }, { signal })
 
   tabs.forEach((tab, index) => {
     tab.onclick = () => {

@@ -1,0 +1,32 @@
+.code-panel { display: flex; flex-direction: column; min-width: 0 }
+.code-panel h2 { border-bottom: 1px solid var(--line) }
+.restore-feedback:not(:has([hidden])) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  gap: 4px;
+  background: var(--pink-soft);
+  color: var(--pink-ink);
+  font-size: 13px;
+}
+#undo-restore[hidden] { display: none }
+#undo-restore { background: transparent; border: 0; height: 32px; padding: 0 6px; text-decoration: underline }
+#fallback:focus-visible { outline: none }
+#status::before { flex-shrink: 0 }
+#restore { margin-left: auto; border: none; color: var(--muted); height: 34px; font-size: 13px; padding: 0 6px }
+.source { position: relative; flex: 1; min-height: 250px }
+#monaco, #fallback { position: absolute; inset: 0; width: 100%; height: 100% }
+#fallback { background: var(--surface); color: var(--foreground); border: none; resize: none; padding: 16px; font: 14px/23px var(--mono) }
+.feedback { border-top: 1px solid var(--line); padding: 14px 18px; font-size: 13px }
+#status { display: flex; gap: 9px; align-items: center; font-weight: 600 }
+#status::before { content: ''; background: var(--color-accent-pink); width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 4px var(--pink-soft) }
+#error:not(:empty) { display: block; color: var(--pink-ink); margin-top: 8px; overflow-wrap: anywhere }
+@media (max-width: 980px) {
+  .source { min-height: 200px }
+}
+#monaco .inspected-line {
+  box-shadow: inset 0 -1px var(--color-accent-pink);
+  background: color-mix(in srgb, var(--color-accent-pink) 18%, transparent);
+}

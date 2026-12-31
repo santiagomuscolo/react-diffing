@@ -1,0 +1,67 @@
+.tree:has(.inspected) [data-path]:not(.inspected) { opacity: .42 }
+.tree .inspected rect {
+  stroke: var(--color-accent-pink);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px #ff4d9d66);
+}
+.tree path.route { stroke: var(--color-accent-pink); stroke-width: 2.5 }
+.tree:has(.inspected) [data-path].ancestor { opacity: .85 }
+.tree [data-path].ancestor rect { stroke: var(--color-accent-pink) }
+.tree:has(.inspected) path:not(.route) { opacity: .32 }
+.tree .inspected:not(.active) rect { fill: var(--pink-soft) }
+.tree .inspected.pinned rect { stroke-width: 2.5; stroke-dasharray: 6 3 }
+
+.inspection {
+  grid-template-columns: minmax(0, 1fr);
+  height: 48px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  align-items: center;
+}
+.inspection small { padding: 0 16px; font-size: 12px }
+#inspector:not([hidden]) + small { display: none }
+#inspector:not([hidden]) {
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 16px;
+  background: var(--pink-soft);
+  color: var(--pink-ink);
+  font: 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+#inspector nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  color: var(--secondary);
+}
+#inspector nav span:first-child { padding-right: 12px; margin-right: 6px; border-right: 1px solid var(--outline) }
+#inspector nav [aria-hidden] { color: var(--muted); font-size: 18px }
+#inspector button {
+  flex: 0 0 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--foreground);
+}
+#inspector nav button {
+  display: block;
+  flex: none;
+  max-width: min(260px, 65vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: 8px;
+  font: inherit;
+}
+#inspector nav button[aria-current] { color: var(--pink-ink); font-weight: 700 }
+#inspector button:hover { color: var(--color-accent-pink) }
+#inspector nav button:hover { text-decoration: underline; text-underline-offset: 3px }
+#inspector .icon { width: 16px; height: 16px }
+#inspector button[hidden] { display: none }

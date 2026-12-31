@@ -1,4 +1,4 @@
-﻿.changes-panel [hidden] { display: none }
+.changes-panel [hidden] { display: none }
 #metrics[hidden] { display: none }
 .history-tabs { display: flex; padding-inline: 12px; gap: 4px }
 .history-tabs [role=tab], #clear-history {

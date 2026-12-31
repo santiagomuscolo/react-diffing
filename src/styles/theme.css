@@ -1,0 +1,46 @@
+:root {
+  --page: #fffafd;
+  --surface: #fff;
+  --secondary: #404040;
+  --diagram: #fffcfd;
+  --dot: #e8dce2;
+  --edge: #bfb4ba;
+  --outline: #cfc6ca;
+  --literal: #faf9f9;
+  --line: #e9e4e7;
+  --foreground: #171717;
+  --color-accent-pink: hsl(333 100% 65%);
+  --pink-ink: #a30050;
+  --pink-soft: #fff1f7;
+  --pink-tint: #ffe2f0;
+  --muted: #666;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  font: 15px 'Segoe UI', system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--page);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151419;
+  --surface: #1e1c23;
+  --foreground: #f5f2f4;
+  --secondary: #cbc6cf;
+  --muted: #aaa4b0;
+  --color-accent-pink: #ff80b5;
+  --pink-ink: #ffa4ca;
+  --pink-soft: #332431;
+  --pink-tint: #50293e;
+  --line: #37333e;
+  --diagram: #19181e;
+  --dot: #383440;
+  --edge: #766f80;
+  --outline: #595260;
+  --literal: #292630;
+}
+
+[data-operation] { --op-color: var(--pink-ink); --op-bg: var(--pink-tint) }
+[data-operation="CREATE"] { --op-color: light-dark(#08704a, #78e4b3); --op-bg: light-dark(#daf9e9, #173b32) }
+[data-operation="REMOVE"] { --op-color: light-dark(#af2937, #ffa5aa); --op-bg: light-dark(#ffe6e8, #4a202b) }
+[data-operation="UPDATE"] { --op-color: light-dark(#8a5100, #ffd481); --op-bg: light-dark(#fff0c9, #453218) }
+[data-operation="MOVE"] { --op-color: light-dark(#6832ac, #d2aaff); --op-bg: light-dark(#f1e6ff, #38244f) }
+[data-operation="REPLACE"] { --op-color: light-dark(#225bb3, #99caff); --op-bg: light-dark(#e4efff, #1c3453) }

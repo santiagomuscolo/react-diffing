@@ -1,6 +1,6 @@
-﻿// @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { start } from '../start'
+import { setup as mountLab } from '../testing/setup'
+import { mockDialogs } from '../testing/dialogs'
 
 let app: HTMLElement
 const get = (id: string) => app.querySelector<HTMLElement>('#' + id)!
@@ -16,12 +16,8 @@ function search(text: string) {
 }
 
 beforeEach(() => {
-  Object.defineProperties(HTMLDialogElement.prototype, {
-    showModal: { configurable: true, value(this: HTMLDialogElement) { this.open = true } },
-    close: { configurable: true, value(this: HTMLDialogElement) { this.open = false } },
-  })
-  app = document.createElement('div')
-  start(app)
+  mockDialogs()
+  app = mountLab().app
   document.body.append(app)
 })
 afterEach(() => {
@@ -97,7 +93,7 @@ it('runs shortcuts directly and shows matching bindings', () => {
   expect(get('history').hidden).toBe(false)
   expect(dialog().open).toBe(false)
   get('commands').click()
-  expect(get('command-options').querySelectorAll('kbd')).toHaveLength(10)
+  expect(get('command-options').querySelectorAll('kbd')).toHaveLength(11)
   expect(alt('t')).toBe(true)
 })
 

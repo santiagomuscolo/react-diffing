@@ -1,23 +1,17 @@
-// @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { start } from '../start'
+import { setup as mountLab } from '../testing/setup'
+import { mockDialogs } from '../testing/dialogs'
 
 beforeEach(() => {
-  Object.defineProperties(HTMLDialogElement.prototype, {
-    showModal: { configurable: true, value(this: HTMLDialogElement) { this.open = true } },
-    close: { configurable: true, value(this: HTMLDialogElement) { this.open = false } },
-  })
+  mockDialogs()
 })
 
 afterEach(() => {
-  Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal')
-  Reflect.deleteProperty(HTMLDialogElement.prototype, 'close')
   vi.restoreAllMocks()
 })
 
 function setup() {
-  const app = document.createElement('div')
-  start(app)
+  const { app } = mountLab()
   const click = (id: string) => app.querySelector<HTMLButtonElement>('#' + id)!.click()
   const dialog = app.querySelector('dialog')!
   const key = (key: string) => dialog.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))

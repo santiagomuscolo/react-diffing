@@ -1,8 +1,8 @@
+import { t } from '../../i18n'
 import { positionTour } from './position'
 import { steps } from './steps'
-import './tour.css'
 
-export function bindTour(app: HTMLElement) {
+export function bindTour(app: HTMLElement, signal: AbortSignal) {
   const dialog = app.querySelector<HTMLDialogElement>('#tour')!
   const trigger = app.querySelector<HTMLButtonElement>('#help')!
   const next = dialog.querySelector<HTMLButtonElement>('#tour-next')!
@@ -29,12 +29,12 @@ export function bindTour(app: HTMLElement) {
     const current = steps[index]
     const last = index === steps.length - 1
     dialog.dataset.step = current.id
-    dialog.querySelector('#tour-counter')!.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length
+    dialog.querySelector('#tour-counter')!.textContent = t('tour.step', { step: index + 1, total: steps.length })
     dialog.querySelectorAll('.tour-steps span').forEach((dot, i) => dot.classList.toggle('filled', i <= index))
     dialog.querySelector('#tour-title')!.textContent = current.title
     dialog.querySelector('#tour-text')!.textContent = current.text
     dialog.querySelector('#tour-hint span')!.textContent = current.hint
-    next.querySelector('span')!.textContent = last ? 'Finalizar' : 'Siguiente'
+    next.querySelector('span')!.textContent = last ? t('tour.finish') : t('tour.next')
     skip.hidden = last
     back.disabled = index === 0
     reposition()
@@ -45,7 +45,7 @@ export function bindTour(app: HTMLElement) {
     originalScroll = window.scrollY
     dialog.showModal()
     show(0)
-    window.addEventListener('resize', reposition)
+    window.addEventListener('resize', reposition, { signal })
   }
   next.onclick = () => index === steps.length - 1 ? close() : show(index + 1)
   back.onclick = () => show(index - 1)
